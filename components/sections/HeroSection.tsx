@@ -17,7 +17,7 @@ export function HeroSection() {
             variant="outline"
             className="border-violet-500/50 bg-violet-500/10 px-4 py-1 text-sm text-violet-300"
           >
-            Open to new opportunities
+            Open to Head / Director roles in DevEx, Platform and AI enablement
           </Badge>
         </div>
 
@@ -42,10 +42,8 @@ export function HeroSection() {
 
         {/* Tagline */}
         <p className="mb-10 max-w-2xl text-lg leading-relaxed text-slate-300">
-          15+ years from Android developer to Director — building platforms that scale, teams that
-          ship, and now leading the{" "}
-          <span className="font-medium text-violet-400">AI transformation</span> of engineering
-          organizations.
+          15+ years from Android developer to Director — internal platforms, developer experience,
+          and AI enablement across product and engineering.
         </p>
 
         {/* CTAs */}
