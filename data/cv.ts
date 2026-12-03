@@ -28,6 +28,7 @@ export interface ExperienceItem {
   company: string
   role: string
   period: string
+  context?: string // optional context line (e.g. company size, industry)
   highlights: string[] // 2-3 items shown collapsed
   fullBullets: string[] // full list shown expanded (superset of highlights)
 }
@@ -158,6 +159,7 @@ export const cvData: CVData = {
       company: "QA Ltd",
       role: "Director of Product and Engineering",
       period: "Mar 2025 – Present",
+      context: "E-learning SaaS platform · ~800 employees · 33K MAU",
       highlights: [
         "Leading the AI Transformation Lab: rigorous, data-driven Claude pilot across 10 engineers and non-developers, with custom measurement framework tracking development velocity, code review cycle time, QA cycle time, deployment frequency, and product spec quality",
         "Built MCP (Model Context Protocol) tooling to connect Claude to internal engineering workflows, integrating AI APIs into production software and developer tooling",
@@ -177,17 +179,17 @@ export const cvData: CVData = {
       role: "Senior Engineering Manager, Core Platform",
       period: "Mar 2023 – Mar 2025",
       highlights: [
-        "Reduced platform incidents by 45% with a comprehensive metrics and SLO framework",
-        "Accelerated product feature delivery by 28% using automated CI/CD pipelines for customer-facing teams",
-        "Established scalable auth platforms (login, registration, checkout) adopted by all product teams",
+        "Reduced platform incidents by 45% by designing and implementing a comprehensive SLO/metrics framework, directly improving customer-facing service availability for 33K+ monthly users",
+        "Accelerated product feature delivery by 28% through automated CI/CD pipelines and continuous delivery practices for all customer-facing teams",
+        "Established scalable authentication platforms (login, registration, checkout) adopted company-wide, improving security and simplifying end-user experience",
       ],
       fullBullets: [
-        "Reduced platform incidents by 45% with a comprehensive metrics and SLO framework, directly improving customer-facing service availability",
-        "Accelerated product feature delivery by 28% using automated CI/CD pipelines for customer-facing teams",
-        "Established scalable auth platforms (login, registration, checkout) adopted by all product teams, enhancing security and simplifying UX",
-        "Decreased architecture decision time with new governance processes (ADR/ASR)",
-        "Applied Backend Chapter improvements and helped decide a common stack reducing fragmentation",
-        "Managed the SRE team to maintain AWS infrastructure and all shared engineering tools",
+        "Reduced platform incidents by 45% by designing and implementing a comprehensive SLO/metrics framework, directly improving customer-facing service availability for 33K+ monthly users",
+        "Accelerated product feature delivery by 28% through automated CI/CD pipelines and continuous delivery practices for all customer-facing teams",
+        "Established scalable authentication platforms (login, registration, checkout) adopted company-wide, improving security and simplifying end-user experience",
+        "Decreased architecture decision lead time by introducing ADR/ASR governance processes across engineering",
+        "Unified Backend Chapter around a common stack, resolving fragmentation and improving cross-team velocity",
+        "Managed the SRE team responsible for AWS infrastructure and all shared engineering tooling",
       ],
     },
     {
@@ -362,7 +364,8 @@ export const cvData: CVData = {
     },
     {
       language: "English",
-      proficiency: "Professional proficiency (working language across international teams for 7+ years)",
+      proficiency:
+        "Professional proficiency (working language across international teams for 7+ years)",
     },
   ],
 }
