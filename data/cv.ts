@@ -28,6 +28,7 @@ export interface ExperienceItem {
   company: string
   role: string
   period: string
+  context?: string // optional context line (e.g. company size, industry)
   highlights: string[] // 2-3 items shown collapsed
   fullBullets: string[] // full list shown expanded (superset of highlights)
 }
@@ -39,6 +40,18 @@ export type SkillCategory =
   | "Mobile"
   | "AI & LLM Tools"
   | "Process & Delivery"
+
+export interface EducationItem {
+  degree: string
+  institution: string
+  period: string
+  description: string
+}
+
+export interface LanguageItem {
+  language: string
+  proficiency: string
+}
 
 export interface CVData {
   personal: {
@@ -52,6 +65,8 @@ export interface CVData {
   impactMetrics: MetricItem[]
   experience: ExperienceItem[]
   skills: Record<SkillCategory, string[]>
+  education: EducationItem[]
+  languages: LanguageItem[]
 }
 
 export const cvData: CVData = {
@@ -78,7 +93,7 @@ export const cvData: CVData = {
     ],
     vision:
       "Shifting engineering value from code execution to product thinking — AI handles execution, humans own strategy, product quality, and architectural decisions.",
-    status: "In Progress · Q1–Q2 2026",
+    status: "In Progress",
   },
 
   impactMetrics: [
@@ -115,10 +130,10 @@ export const cvData: CVData = {
       suffix: "%",
     },
     {
-      value: "13",
-      numericEnd: 13,
-      label: "person org led",
-      context: "Core Division · QA Ltd (EMs, SREs, FE, BE, PM, Design)",
+      value: "35",
+      numericEnd: 35,
+      label: "people (13 direct reports)",
+      context: "Core Division · QA Ltd",
       color: "text-pink-400",
     },
     {
@@ -129,6 +144,14 @@ export const cvData: CVData = {
       color: "text-amber-400",
       suffix: "pp",
     },
+    {
+      value: "55%",
+      numericEnd: 55,
+      label: "↓ production errors",
+      context: "Frontend Chapter · Cloud Academy",
+      color: "text-red-400",
+      suffix: "%",
+    },
   ],
 
   experience: [
@@ -136,19 +159,19 @@ export const cvData: CVData = {
       company: "QA Ltd",
       role: "Director of Product and Engineering",
       period: "Mar 2025 – Present",
+      context: "E-learning SaaS platform · ~800 employees · 33K MAU",
       highlights: [
-        "Defined strategic vision for the Core division, aligning technical and product roadmaps with business objectives",
-        "Lead and mentor a cross-functional org of 13 (Engineering Managers, SREs, Backend, Frontend, PMs, Designers)",
-        "Leading AI transformation pilot — structured measurement of Claude impact across dev and non-dev roles",
+        "Leading the AI Transformation Lab: rigorous, data-driven Claude pilot across 10 engineers and non-developers, with custom measurement framework tracking development velocity, code review cycle time, QA cycle time, deployment frequency, and product spec quality",
+        "Built MCP (Model Context Protocol) tooling to connect Claude to internal engineering workflows, integrating AI APIs into production software and developer tooling",
+        "Lead and mentor a cross-functional organization of 13 direct reports: Engineering Managers, SREs, Backend, Frontend, Product Managers, and Designers across a 35-person division",
       ],
       fullBullets: [
+        "Leading the AI Transformation Lab: rigorous, data-driven Claude pilot across 10 engineers and non-developers, with custom measurement framework using Jira labels to track before/after impact on development velocity, code review cycle time, QA cycle time, deployment frequency, and product spec quality",
+        "Built MCP (Model Context Protocol) tooling to connect Claude to internal engineering workflows, integrating AI APIs into production software and developer tooling",
         "Defined strategic vision for the Core division, aligning technical and product roadmaps with business objectives",
-        "Lead and mentor a cross-functional org of 13 (Engineering Managers, SREs, Backend, Frontend, PMs, Designers)",
-        "Leading AI transformation pilot — structured measurement of Claude impact across dev and non-dev roles",
-        "Ensured high quality standards across the division, overseeing delivery and operational stability",
-        "Led strategic initiatives prioritization using ROI frameworks, balancing technical feasibility and business needs",
-        "Mentored Engineering and Product Managers to foster a culture of accountability and continuous improvement",
-        "Managed budget allocations, optimizing resources for maximum impact",
+        "Lead and mentor a cross-functional organization of 13 direct reports: Engineering Managers, SREs, Backend, Frontend, Product Managers, and Designers across a 35-person division",
+        "Drive strategic initiative prioritization using ROI frameworks, balancing technical feasibility with business impact",
+        "Manage budget allocations across a 35-person division, optimizing resources for maximum impact",
       ],
     },
     {
@@ -156,17 +179,17 @@ export const cvData: CVData = {
       role: "Senior Engineering Manager, Core Platform",
       period: "Mar 2023 – Mar 2025",
       highlights: [
-        "Reduced platform incidents by 45% with a comprehensive metrics and SLO framework",
-        "Accelerated product feature delivery by 28% using automated CI/CD pipelines for customer-facing teams",
-        "Established scalable auth platforms (login, registration, checkout) adopted by all product teams",
+        "Reduced platform incidents by 45% by designing and implementing a comprehensive SLO/metrics framework, directly improving customer-facing service availability for 33K+ monthly users",
+        "Accelerated product feature delivery by 28% through automated CI/CD pipelines and continuous delivery practices for all customer-facing teams",
+        "Established scalable authentication platforms (login, registration, checkout) adopted company-wide, improving security and simplifying end-user experience",
       ],
       fullBullets: [
-        "Reduced platform incidents by 45% with a comprehensive metrics and SLO framework, directly improving customer-facing service availability",
-        "Accelerated product feature delivery by 28% using automated CI/CD pipelines for customer-facing teams",
-        "Established scalable auth platforms (login, registration, checkout) adopted by all product teams, enhancing security and simplifying UX",
-        "Decreased architecture decision time with new governance processes (ADR/ASR)",
-        "Applied Backend Chapter improvements and helped decide a common stack reducing fragmentation",
-        "Managed the SRE team to maintain AWS infrastructure and all shared engineering tools",
+        "Reduced platform incidents by 45% by designing and implementing a comprehensive SLO/metrics framework, directly improving customer-facing service availability for 33K+ monthly users",
+        "Accelerated product feature delivery by 28% through automated CI/CD pipelines and continuous delivery practices for all customer-facing teams",
+        "Established scalable authentication platforms (login, registration, checkout) adopted company-wide, improving security and simplifying end-user experience",
+        "Decreased architecture decision lead time by introducing ADR/ASR governance processes across engineering",
+        "Unified Backend Chapter around a common stack, resolving fragmentation and improving cross-team velocity",
+        "Managed the SRE team responsible for AWS infrastructure and all shared engineering tooling",
       ],
     },
     {
@@ -315,10 +338,34 @@ export const cvData: CVData = {
     Mobile: ["Android (Kotlin/Java)", "Google Play Lifecycle", "Offline-first UX"],
     "AI & LLM Tools": [
       "Claude",
+      "Claude Code",
+      "MCP Tooling",
       "Pilot Program Design",
       "AI Metrics Frameworks",
       "Prompt Engineering",
     ],
     "Process & Delivery": ["Agile/Scrum", "ROI Frameworks", "Jira", "Stakeholder Management"],
   },
+
+  education: [
+    {
+      degree: "Technical Diploma in Information Technology",
+      institution: "ITIS Hensembergher",
+      period: "2001 – 2007",
+      description:
+        "Comprehensive curriculum in system architecture, software development, and computer science fundamentals.",
+    },
+  ],
+
+  languages: [
+    {
+      language: "Italian",
+      proficiency: "Native",
+    },
+    {
+      language: "English",
+      proficiency:
+        "Professional proficiency (working language across international teams for 7+ years)",
+    },
+  ],
 }

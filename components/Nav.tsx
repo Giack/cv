@@ -11,6 +11,8 @@ const navLinks = [
   { label: "Metrics", href: "#metrics" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
+  { label: "Education", href: "#education" },
+  { label: "Languages", href: "#languages" },
 ]
 
 export function Nav() {

@@ -10,21 +10,22 @@ describe("MetricsSection", () => {
     expect(screen.getByText("Impact")).toBeInTheDocument()
   })
 
-  test("renders all six metric labels", () => {
+  test("renders all seven metric labels", () => {
     render(<MetricsSection />)
     expect(screen.getByText("↓ platform incidents")).toBeInTheDocument()
     expect(screen.getByText("↑ feature delivery speed")).toBeInTheDocument()
     expect(screen.getByText("B2C revenue growth")).toBeInTheDocument()
     expect(screen.getByText("↓ JS bundle size")).toBeInTheDocument()
-    expect(screen.getByText("person org led")).toBeInTheDocument()
+    expect(screen.getByText("people (13 direct reports)")).toBeInTheDocument()
     expect(screen.getByText("↑ test coverage")).toBeInTheDocument()
+    expect(screen.getByText("↓ production errors")).toBeInTheDocument()
   })
 
   test("renders metric suffixes as static spans", () => {
     render(<MetricsSection />)
-    // Three metrics use "%", one uses "×", one uses "pp"
+    // Four metrics use "%", one uses "×", one uses "pp"
     const percentSigns = screen.getAllByText("%")
-    expect(percentSigns.length).toBeGreaterThanOrEqual(3)
+    expect(percentSigns.length).toBeGreaterThanOrEqual(4)
     expect(screen.getByText("×")).toBeInTheDocument()
     expect(screen.getByText("pp")).toBeInTheDocument()
   })
@@ -34,6 +35,6 @@ describe("MetricsSection", () => {
     // Each AnimatedCounter renders <span ref={ref}>0</span> initially;
     // the mock animate() never calls onUpdate, so textContent stays "0"
     const zeros = screen.getAllByText("0")
-    expect(zeros.length).toBeGreaterThanOrEqual(6)
+    expect(zeros.length).toBeGreaterThanOrEqual(7)
   })
 })

@@ -5,6 +5,8 @@ import { HeroSection } from "@/components/sections/HeroSection"
 import { AILabSection } from "@/components/sections/AILabSection"
 import { ExperienceSection } from "@/components/sections/ExperienceSection"
 import { SkillsSection } from "@/components/sections/SkillsSection"
+import { EducationSection } from "@/components/sections/EducationSection"
+import { LanguagesSection } from "@/components/sections/LanguagesSection"
 import { cvData } from "@/data/cv"
 
 const MetricsSection = dynamic(
@@ -59,6 +61,8 @@ export default function Home() {
         <MetricsSection />
         <ExperienceSection />
         <SkillsSection />
+        <EducationSection />
+        <LanguagesSection />
       </main>
       <Footer />
     </>

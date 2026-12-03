@@ -17,6 +17,7 @@ function ExperienceCard({ item }: { item: ExperienceItem }) {
               </Badge>
             </div>
             <p className="text-sm text-slate-400">{item.period}</p>
+            {item.context && <p className="mt-1 text-xs text-slate-500">{item.context}</p>}
             <ul className="mt-3 space-y-1.5">
               {item.highlights.map((h, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm text-slate-400">
@@ -43,6 +44,7 @@ function ExperienceCard({ item }: { item: ExperienceItem }) {
               </Badge>
             </div>
             <p className="text-sm text-slate-400">{item.period}</p>
+            {item.context && <p className="mt-1 text-xs text-slate-500">{item.context}</p>}
             <ul className="mt-3 space-y-1.5 group-open:hidden">
               {item.highlights.map((h, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm text-slate-400">
