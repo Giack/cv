@@ -1,24 +1,13 @@
 // app/page.tsx
-import dynamic from "next/dynamic"
 import { Nav } from "@/components/Nav"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { AILabSection } from "@/components/sections/AILabSection"
+import { MetricsSectionClient } from "@/components/sections/MetricsSectionClient"
 import { ExperienceSection } from "@/components/sections/ExperienceSection"
 import { SkillsSection } from "@/components/sections/SkillsSection"
 import { EducationSection } from "@/components/sections/EducationSection"
 import { LanguagesSection } from "@/components/sections/LanguagesSection"
 import { cvData } from "@/data/cv"
-
-const MetricsSection = dynamic(
-  () =>
-    import("@/components/sections/MetricsSection").then((m) => ({
-      default: m.MetricsSection,
-    })),
-  {
-    ssr: false,
-    loading: () => <div className="bg-slate-950 py-20" aria-hidden="true" />,
-  }
-)
 
 function Footer() {
   const { personal } = cvData
@@ -58,7 +47,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <AILabSection />
-        <MetricsSection />
+        <MetricsSectionClient />
         <ExperienceSection />
         <SkillsSection />
         <EducationSection />
